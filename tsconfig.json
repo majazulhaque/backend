@@ -1,0 +1,47 @@
+{
+  "compilerOptions": {
+    /* Language and Environment */
+    "target": "ES2020",                       /* Modern Node.js supports ES2020+ */
+    "lib": ["ES2020"],                        /* Include latest JS features */
+    "module": "CommonJS",                     /* Required for Node.js */
+    "moduleResolution": "Node",               /* Resolve Node modules correctly */
+    "esModuleInterop": true,                  /* Allow default imports from CommonJS */
+    "resolveJsonModule": true,                /* Enable importing JSON files */
+    "types": ["node", "express"],             /* Pre-load types */
+
+    /* Output */
+    "outDir": "dist",                         /* Compiled JS output folder */
+    "rootDir": ".",                         /* Source folder for TS files */
+    "sourceMap": true,                        /* Generate .map files for debugging */
+
+    /* Strict Type-Checking */
+    "strict": true,                           /* Enable all strict type-checking */
+    "noImplicitAny": true,                    /* Disallow implicit 'any' */
+    "strictNullChecks": true,                 /* Prevent null/undefined errors */
+    "strictBindCallApply": true,
+    "forceConsistentCasingInFileNames": true, /* Avoid case mismatches */
+
+    /* Module Handling */
+    "baseUrl": "./src",                       /* Allow absolute imports */
+    "paths": {                                /* Example path aliases */
+      "@config/*": ["config/*"],
+      "@models/*": ["models/*"],
+      "@controllers/*": ["controllers/*"],
+      "@routes/*": ["routes/*"],
+      "@services/*": ["services/*"],
+      "@utils/*": ["utils/*"],
+      "@middlewares/*": ["middlewares/*"],
+      "@jobs/*": ["jobs/*"],
+      "@database/*": ["database/*"]
+    },
+
+    /* Optimization */
+    "skipLibCheck": true,                     /* Skip type checking of d.ts files */
+    "incremental": true,                      /* Speed up builds */
+    "noUnusedLocals": true,                   /* Catch unused locals */
+    "noUnusedParameters": true,               /* Catch unused params */
+    "allowSyntheticDefaultImports": true
+  },
+  "include": ["src/**/*.ts","server.ts"],
+  "exclude": ["node_modules", "dist", "tests/**/*.spec.ts"]
+}
