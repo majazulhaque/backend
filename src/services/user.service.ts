@@ -49,7 +49,7 @@ export const addAadhar = async (
     defaults: { userId },
   });
 
-  await kyc.update({ aadharId: aadhar.id }); // ✅ now works
+  await kyc.update({ aadharId: aadhar.id });
   return aadhar;
 };
 
