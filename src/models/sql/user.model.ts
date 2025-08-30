@@ -12,7 +12,6 @@ class User extends Model {
   public role!: "user" | "admin";
   public profilePic!: string | null;
   public kycStatus!: "pending" | "approved" | "rejected";
-  public kycId!: number | null;
 }
 
 User.init(
@@ -38,7 +37,6 @@ User.init(
       allowNull: false,
       defaultValue: "pending",
     },
-    kycId: { type: DataTypes.INTEGER.UNSIGNED, allowNull: true },
   },
   {
     sequelize,
