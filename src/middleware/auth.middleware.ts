@@ -1,4 +1,4 @@
-// src/middleware/auth.middleware.ts
+
 import { Request, Response, NextFunction } from "express";
 import { verifyToken } from "../utils/jwt.util";
 import { isTokenBlacklisted } from "../services/auth.service";

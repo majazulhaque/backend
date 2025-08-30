@@ -6,8 +6,8 @@ import { authenticate } from "../middleware/auth.middleware";
 const router = Router();
 
 router.post("/login", login);
-router.post("/logout", authenticate, logout); // require token to logout
-router.post("/refresh", refresh);
+router.post("/logout", authenticate, logout);
+router.post("/refresh",authenticate, refresh);
 router.get("/me", authenticate, me);
 
 export default router;

@@ -1,14 +1,18 @@
 // controllers/userController.ts
-import { Request, Response } from "express";
+import { NextFunction, Request, Response } from "express";
 import {
   addAadhar,
   addAddress,
+  updateUserAddress,
   addGst,
   addPan,
   deleteAddress,
   getUserAddresses,
   getUserKyc,
   registerUser,
+  updateUserProfile,
+  requestUserPasswordReset,
+  resetUserPassword,
 } from "../services/user.service";
 
 export const register = async (req: Request, res: Response) => {
@@ -47,6 +51,25 @@ export const createAddress = async (req: Request, res: Response) => {
     res.status(201).json({ message: "Address added successfully", address });
   } catch (error) {
     res.status(500).json({ message: "Error adding address", error });
+  }
+};
+
+export const updateAddress = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const userId = (req as any).user.id;
+    const { addressId } = req.params;
+    const updatedAddress = await updateUserAddress(
+      userId,
+      Number(addressId),
+      req.body
+    );
+    res.json({ message: "Address updated", address: updatedAddress });
+  } catch (err) {
+    next(err);
   }
 };
 
@@ -119,5 +142,49 @@ export const getKycDetails = async (req: Request, res: Response) => {
     res.json(kyc);
   } catch (error) {
     res.status(500).json({ message: "Error fetching KYC", error });
+  }
+};
+
+export const updateProfile = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const userId = (req as any).user.id; // from authMiddleware
+    const updatedUser = await updateUserProfile(userId, {
+      ...req.body,
+      profilePic: req.file?.path || undefined,
+    });
+    res.json({ message: "Profile updated", user: updatedUser });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const requestPasswordReset = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    await requestUserPasswordReset(req.body.email);
+    res.json({ message: "Password reset link sent to email" });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const resetPassword = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const { token, newPassword } = req.body;
+    await resetUserPassword(token, newPassword);
+    res.json({ message: "Password reset successful" });
+  } catch (err) {
+    next(err);
   }
 };
