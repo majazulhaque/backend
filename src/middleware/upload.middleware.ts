@@ -35,3 +35,24 @@ const storage = multer.diskStorage({
 const upload = multer({ storage });
 
 export default upload;
+
+// General upload function
+export const createUploader = (folder: string) => {
+  // Ensure folder exists
+  const uploadPath = path.join(__dirname, `../../uploads/${folder}`);
+  if (!fs.existsSync(uploadPath)) {
+    fs.mkdirSync(uploadPath, { recursive: true });
+  }
+
+  const storage = multer.diskStorage({
+    destination: (req, file, cb) => {
+      cb(null, uploadPath);
+    },
+    filename: (req, file, cb) => {
+      const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
+      cb(null, uniqueSuffix + path.extname(file.originalname));
+    },
+  });
+
+  return multer({ storage });
+};
