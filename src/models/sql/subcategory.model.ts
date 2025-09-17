@@ -7,7 +7,7 @@ interface SubcategoryAttributes {
   name: string;
   slug: string;
   logo?: string | null;
-  isActive: boolean;
+  isActive?: boolean;
   createdAt?: Date;
   updatedAt?: Date;
 }

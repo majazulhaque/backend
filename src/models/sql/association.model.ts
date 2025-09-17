@@ -12,6 +12,7 @@ import Product from "./product.model";
 import Brand from "./brand.model";
 import Variant from "./variant.model";
 import VariantImage from "./variantImage.model";
+import Inventory from "./inventory.model";
 
 export function setupAssociations() {
   // User ↔ Address
@@ -90,4 +91,7 @@ export function setupAssociations() {
   // Variant ↔ VariantImage
   Variant.hasMany(VariantImage, { foreignKey: "variantId", as: "images" });
   VariantImage.belongsTo(Variant, { foreignKey: "variantId", as: "variant" });
+
+  Variant.hasOne(Inventory, { foreignKey: "variantId", as: "inventory" });
+  Inventory.belongsTo(Variant, { foreignKey: "variantId", as: "variant" });
 }

@@ -1,6 +1,5 @@
 import { DataTypes, Model, Optional } from "sequelize";
 import sequelize from "../../config/mysql";
-import Variant from "./variant.model";
 
 interface InventoryAttributes {
   id: number;
@@ -31,7 +30,5 @@ Inventory.init(
   { sequelize, tableName: "inventories", timestamps: true }
 );
 
-Variant.hasOne(Inventory, { foreignKey: "variantId", as: "inventory" });
-Inventory.belongsTo(Variant, { foreignKey: "variantId", as: "variant" });
 
 export default Inventory;

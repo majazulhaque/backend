@@ -7,7 +7,7 @@ interface CategoryAttributes {
   slug: string;
   logo?: string | null;
   description?: string | null;
-  isActive: boolean;
+  isActive?: boolean;
   createdAt?: Date;
   updatedAt?: Date;
 }
